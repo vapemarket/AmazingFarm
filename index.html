@@ -1,0 +1,543 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071b12">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Amazing Farm">
+
+  <title>Amazing Farm</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <link rel="icon" type="image/png" href="./icon.png">
+
+  <style>
+    :root {
+      --bg: #07130e;
+      --panel: #10251a;
+      --panel2: #153323;
+      --green: #35e887;
+      --red: #ff4545;
+      --text: #f2fff6;
+      --muted: #91aa9a;
+      --border: #244632;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 18px;
+      padding-bottom: 40px;
+      background:
+        radial-gradient(ellipse at top, #17452b 0%, transparent 48%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .garland {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      z-index: 10;
+      background: repeating-linear-gradient(
+        90deg,
+        #35e887 0 9px,
+        transparent 9px 19px,
+        #ff4545 19px 28px,
+        transparent 28px 38px
+      );
+      box-shadow: 0 0 15px #35e887;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: auto;
+    }
+
+    header {
+      text-align: center;
+      margin: 15px 0 22px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+      letter-spacing: 2px;
+      color: var(--green);
+      text-shadow: 0 0 18px #35e88766;
+    }
+
+    header p {
+      color: var(--muted);
+      margin: 7px 0;
+      font-size: 13px;
+    }
+
+    .hero {
+      padding: 24px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #17482d, #10251a 75%);
+      border: 1px solid #35e88755;
+      box-shadow: 0 0 25px #35e88718;
+      margin-bottom: 15px;
+    }
+
+    .hero-label {
+      color: #b4d9c0;
+      font-size: 13px;
+    }
+
+    .balance {
+      font-size: 38px;
+      font-weight: 800;
+      margin: 8px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .currency {
+      color: var(--green);
+      font-size: 15px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat, .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 15px;
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 7px;
+    }
+
+    .stat strong {
+      font-size: 20px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin: 17px 0;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .tab {
+      padding: 12px 4px;
+      border-radius: 12px;
+      background: var(--panel);
+      color: var(--muted);
+      font-size: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab.active {
+      background: #17482d;
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    h2 {
+      font-size: 19px;
+      margin: 5px 0 15px;
+    }
+
+    label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin: 12px 0 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #071a10;
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--green); }
+
+    .primary {
+      width: 100%;
+      margin-top: 15px;
+      padding: 14px;
+      border-radius: 12px;
+      color: #052011;
+      background: var(--green);
+      font-weight: 800;
+    }
+
+    .secondary {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px;
+      border-radius: 12px;
+      color: white;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+    }
+
+    .danger {
+      color: #ffb2b2;
+      border-color: #793535;
+    }
+
+    .item {
+      padding: 13px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .item:last-child { border-bottom: 0; }
+
+    .positive { color: var(--green); }
+    .negative { color: #ff7777; }
+
+    .empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 20px 5px;
+      font-size: 13px;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 380px) {
+      body { padding: 13px; }
+      .balance { font-size: 31px; }
+      .tab { font-size: 10px; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="garland"></div>
+
+<div class="container">
+  <header>
+    <h1>🎄 AMAZING FARM</h1>
+    <p>Твоя ферма • Твой капитал • Твой прогресс</p>
+  </header>
+
+  <div class="hero">
+    <div class="hero-label">Общий капитал</div>
+    <div class="balance" id="balance">0 ₽</div>
+    <div class="currency" id="balanceUah">≈ 0 ₴</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <span>🥕 Всего заработано</span>
+      <strong id="farmed">0 ₽</strong>
+    </div>
+    <div class="stat">
+      <span>💸 Продано валюты</span>
+      <strong id="sold">0 ₽</strong>
+    </div>
+    <div class="stat">
+      <span>💰 Получено гривен</span>
+      <strong id="earnedUah">0 ₴</strong>
+    </div>
+    <div class="stat">
+      <span>🌱 Количество записей</span>
+      <strong id="sessions">0</strong>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="harvest">🌱 Ферма</button>
+    <button class="tab" data-tab="sales">💸 Продажи</button>
+    <button class="tab" data-tab="history">📋 История</button>
+    <button class="tab" data-tab="settings">⚙️ Ещё</button>
+  </div>
+
+  <section class="section active" id="harvest">
+    <div class="card">
+      <h2>🌱 Добавить заработок</h2>
+      <label>Сумма заработка в рублях</label>
+      <input id="farmAmount" type="number" min="0" placeholder="Например: 500000">
+      <label>Описание (необязательно)</label>
+      <input id="farmNote" type="text" placeholder="Например: собрал урожай">
+      <button class="primary" id="addFarm">Добавить заработок</button>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2>Последние поступления</h2>
+      <div id="recent"><div class="empty">Пока записей нет</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="sales">
+    <div class="card">
+      <h2>💸 Продажа игровой валюты</h2>
+      <label>Сумма продажи в рублях</label>
+      <input id="saleAmount" type="number" min="0" placeholder="Например: 1000000">
+      <label>Получено гривен</label>
+      <input id="saleUah" type="number" min="0" placeholder="Например: 550">
+      <label>Описание (необязательно)</label>
+      <input id="saleNote" type="text" placeholder="Например: продажа валюты">
+      <button class="primary" id="addSale">Добавить продажу</button>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2>Курс валюты</h2>
+      <div class="small">Сколько гривен получаешь за 1 рубль?</div>
+      <label>Курс RUB → UAH</label>
+      <input id="rate" type="number" min="0" step="0.0001">
+      <button class="secondary" id="saveRate">Сохранить курс</button>
+    </div>
+  </section>
+
+  <section class="section" id="history">
+    <div class="card">
+      <h2>📋 История операций</h2>
+      <div id="hist"><div class="empty">История пока пуста</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="settings">
+    <div class="card">
+      <h2>⚙️ Управление данными</h2>
+      <p class="small">Сохраняй резервную копию, чтобы не потерять свои записи.</p>
+      <button class="primary" id="backup">📥 Скачать резервную копию</button>
+      <button class="secondary" id="exportCsv">📊 Экспортировать CSV</button>
+      <button class="secondary danger" id="clearData">Удалить все данные</button>
+      <p class="small">Данные хранятся в памяти браузера на этом устройстве.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const KEY = "frostfarm_v1";
+
+  let data;
+  try {
+    data = JSON.parse(localStorage.getItem(KEY)) || {};
+  } catch {
+    data = {};
+  }
+
+  data.farm = Array.isArray(data.farm) ? data.farm : [];
+  data.sales = Array.isArray(data.sales) ? data.sales : [];
+  data.rate = Number(data.rate) || 0.5467;
+
+  const $ = id => document.getElementById(id);
+  const money = n => Number(n || 0).toLocaleString("ru-RU", {
+    maximumFractionDigits: 2
+  });
+
+  function save() {
+    localStorage.setItem(KEY, JSON.stringify(data));
+  }
+
+  function totals() {
+    const farmed = data.farm.reduce((s, x) => s + Number(x.amount || 0), 0);
+    const sold = data.sales.reduce((s, x) => s + Number(x.amount || 0), 0);
+    const uah = data.sales.reduce((s, x) => s + Number(x.uah || 0), 0);
+    return { farmed, sold, uah, balance: farmed - sold };
+  }
+
+  function render() {
+    const t = totals();
+
+    $("balance").textContent = money(t.balance) + " ₽";
+    $("balanceUah").textContent = "≈ " + money(t.balance * data.rate) + " ₴";
+    $("farmed").textContent = money(t.farmed) + " ₽";
+    $("sold").textContent = money(t.sold) + " ₽";
+    $("earnedUah").textContent = money(t.uah) + " ₴";
+    $("sessions").textContent = data.farm.length + data.sales.length;
+    $("rate").value = data.rate;
+
+    const recent = [...data.farm]
+      .sort((a, b) => b.id - a.id)
+      .slice(0, 5);
+
+    $("recent").innerHTML = recent.length
+      ? recent.map(x => `
+        <div class="item">
+          <span>${escapeHtml(x.note || "Заработок")}<br><span class="small">${escapeHtml(x.date)}</span></span>
+          <strong class="positive">+${money(x.amount)} ₽</strong>
+        </div>`).join("")
+      : '<div class="empty">Пока записей нет</div>';
+
+    const all = [
+      ...data.farm.map(x => ({...x, type: "farm"})),
+      ...data.sales.map(x => ({...x, type: "sale"}))
+    ].sort((a, b) => b.id - a.id);
+
+    $("hist").innerHTML = all.length
+      ? all.map(x => `
+        <div class="item">
+          <span>
+            ${x.type === "farm" ? "🌱 " : "💸 "}
+            ${escapeHtml(x.note || (x.type === "farm" ? "Заработок" : "Продажа"))}
+            <br><span class="small">${escapeHtml(x.date)}</span>
+            ${x.type === "sale" ? '<br><span class="small">Получено: ' + money(x.uah) + ' ₴</span>' : ""}
+          </span>
+          <strong class="${x.type === "farm" ? "positive" : "negative"}">
+            ${x.type === "farm" ? "+" : "−"}${money(x.amount)} ₽
+          </strong>
+        </div>`).join("")
+      : '<div class="empty">История пока пуста</div>';
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;",
+      '"': "&quot;", "'": "&#039;"
+    })[c]);
+  }
+
+  function addFarm() {
+    const amount = Number($("farmAmount").value);
+    if (!Number.isFinite(amount) || amount <= 0) {
+      alert("Введи корректную сумму");
+      return;
+    }
+
+    data.farm.push({
+      id: Date.now(),
+      amount,
+      note: $("farmNote").value.trim(),
+      date: new Date().toLocaleString("ru-RU")
+    });
+
+    $("farmAmount").value = "";
+    $("farmNote").value = "";
+    save();
+    render();
+  }
+
+  function addSale() {
+    const amount = Number($("saleAmount").value);
+    const uah = Number($("saleUah").value);
+
+    if (!Number.isFinite(amount) || amount <= 0 ||
+        !Number.isFinite(uah) || uah <= 0) {
+      alert("Заполни обе суммы корректно");
+      return;
+    }
+
+    data.sales.push({
+      id: Date.now(),
+      amount,
+      uah,
+      note: $("saleNote").value.trim(),
+      date: new Date().toLocaleString("ru-RU")
+    });
+
+    $("saleAmount").value = "";
+    $("saleUah").value = "";
+    $("saleNote").value = "";
+    save();
+    render();
+  }
+
+  document.querySelectorAll(".tab").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+      document.querySelectorAll(".section").forEach(x => x.classList.remove("active"));
+      button.classList.add("active");
+      $(button.dataset.tab).classList.add("active");
+    });
+  });
+
+  $("addFarm").addEventListener("click", addFarm);
+  $("addSale").addEventListener("click", addSale);
+
+  $("saveRate").addEventListener("click", () => {
+    const rate = Number($("rate").value);
+    if (!Number.isFinite(rate) || rate <= 0) {
+      alert("Введи корректный курс");
+      return;
+    }
+    data.rate = rate;
+    save();
+    render();
+    alert("Курс сохранён");
+  });
+
+  $("backup").addEventListener("click", () => {
+    download("amazing-farm-backup.json", JSON.stringify(data, null, 2), "application/json");
+  });
+
+  $("exportCsv").addEventListener("click", () => {
+    const rows = [["Тип", "Сумма RUB", "Получено UAH", "Описание", "Дата"]];
+    data.farm.forEach(x => rows.push(["Заработок", x.amount, "", x.note, x.date]));
+    data.sales.forEach(x => rows.push(["Продажа", x.amount, x.uah, x.note, x.date]));
+
+    const csv = "\uFEFF" + rows.map(row =>
+      row.map(v => '"' + String(v ?? "").replace(/"/g, '""') + '"').join(";")
+    ).join("\n");
+
+    download("amazing-farm-history.csv", csv, "text/csv;charset=utf-8");
+  });
+
+  function download(name, content, type) {
+    const blob = new Blob([content], {type});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  $("clearData").addEventListener("click", () => {
+    if (!confirm("Точно удалить все записи? Это действие нельзя отменить.")) return;
+    data = {farm: [], sales: [], rate: data.rate};
+    save();
+    render();
+  });
+
+  render();
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(console.error);
+    });
+  }
+})();
+</script>
+</body>
+</html>
