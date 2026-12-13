@@ -1,0 +1,9 @@
+{
+  "name": "Amazing Farm — Зимняя теплица",
+  "short_name": "Amazing Farm",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#071713",
+  "theme_color": "#10251f",
+  "description": "Зимняя ферма, фарм и игровой капитал Amazing RP"
+}
